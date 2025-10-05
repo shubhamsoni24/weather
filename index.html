@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chroma Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'brand-dark': '#121212',
+              'brand-card': '#1E1E1E',
+              'brand-red': '#E50914',
+              'brand-light': '#F5F5F5',
+              'brand-muted': '#808080',
+            },
+            boxShadow: {
+              'focus-glow': '0 0 1em 0.25em var(--tw-shadow-color)',
+            },
+            keyframes: {
+              'fade-in': {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'pulse-glow': {
+                '0%, 100%': { 'box-shadow': '0 0 1.5em -0.5em rgba(229, 9, 20, 0.5)' },
+                '50%': { 'box-shadow': '0 0 1.5em -0.5em rgba(229, 9, 20, 0.8)' },
+              }
+            },
+            animation: {
+              'fade-in': 'fade-in 0.8s ease-out forwards',
+              'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      .gradient-bg {
+        position: relative;
+        overflow: hidden;
+      }
+      .gradient-bg::before,
+      .gradient-bg::after {
+        content: '';
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(229, 9, 20, 0.3) 0%, rgba(229, 9, 20, 0) 70%);
+        border-radius: 50%;
+        animation: move-glow 25s linear infinite;
+        z-index: -1;
+      }
+      .gradient-bg::before {
+        top: -15%;
+        left: -15%;
+      }
+      .gradient-bg::after {
+        bottom: -15%;
+        right: -15%;
+        animation-delay: -12.5s;
+      }
+      @keyframes move-glow {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(100px, 80px) rotate(90deg); }
+        50% { transform: translate(-50px, -100px) rotate(180deg); }
+        75% { transform: translate(80px, -50px) rotate(270deg); }
+      }
+
+      .glow-card {
+        animation: pulse-glow 4s ease-in-out infinite;
+      }
+      
+      .glow-button {
+        --glow-color: rgb(239, 74, 74);
+        --glow-spread-color: rgba(229, 9, 20, 0.781);
+        --btn-color: #1E1E1E;
+        border: .2em solid var(--glow-color);
+        color: var(--glow-color);
+        background-color: var(--btn-color);
+        border-radius: 0.5rem;
+        outline: none;
+        box-shadow: 0 0 0.5em .1em var(--glow-color),
+                0 0 2em .5em var(--glow-spread-color),
+                inset 0 0 .5em .1em var(--glow-color);
+        text-shadow: 0 0 .5em var(--glow-color);
+        transition: all 0.3s;
+      }
+
+      .glow-button:hover {
+        color: var(--btn-color);
+        background-color: var(--glow-color);
+        box-shadow: 0 0 1em .25em var(--glow-color),
+                0 0 4em 2em var(--glow-spread-color),
+                inset 0 0 .75em .25em var(--glow-color);
+      }
+
+      .glow-button:active {
+        box-shadow: 0 0 0.6em .25em var(--glow-color),
+                0 0 2.5em 2em var(--glow-spread-color),
+                inset 0 0 .5em .25em var(--glow-color);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.22.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body class="bg-brand-dark">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
